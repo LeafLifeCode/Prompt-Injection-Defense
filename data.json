@@ -1,0 +1,54 @@
+{
+  "_comment": "ILLUSTRATIVE VALUES - Replace with your real experimental results and re-run build_deck.py to update charts.",
+  "slide_4_exposure": {
+    "title": "Relative Exposure by Input Surface (Illustrative)",
+    "disclaimer": "Illustrative values - replace with project results",
+    "y_axis_title": "Relative Exposure (1-5)",
+    "x_axis_title": "Input Channel",
+    "categories": ["Chat", "Tool Outputs", "Code Repos", "Email & Docs", "Web Retrieval"],
+    "series_name": "Exposure Score (1-5)",
+    "values": [3.0, 4.0, 4.0, 4.0, 5.0]
+  },
+  "slide_9_deepset_distribution": {
+    "title": "Labelled Dataset Split (Illustrative)",
+    "disclaimer": "Illustrative values - replace with project results",
+    "categories": ["Benign", "Injection"],
+    "series_name": "Share (%)",
+    "values": [63.0, 37.0]
+  },
+  "slide_9_hackaprompt_success": {
+    "title": "Attack Success by Attempt Type (Illustrative)",
+    "disclaimer": "Illustrative values - replace with project results",
+    "y_axis_title": "Success Rate (%)",
+    "x_axis_title": "Submission Mode",
+    "categories": ["Playground", "Refined Submissions"],
+    "series_name": "Attack Success (%)",
+    "values": [7.7, 83.2]
+  },
+  "slide_15_classifier_metrics": {
+    "title": "Classifier Comparison on Test Split (Illustrative)",
+    "disclaimer": "Illustrative values - replace with project results",
+    "y_axis_title": "Score (%)",
+    "x_axis_title": "Evaluation Metric",
+    "categories": ["Precision", "Recall", "F1-Score", "False Positive Rate"],
+    "series": [
+      {
+        "name": "DeBERTa-v3",
+        "values": [95.0, 93.0, 94.0, 5.0]
+      },
+      {
+        "name": "RoBERTa",
+        "values": [92.0, 90.0, 91.0, 8.0]
+      }
+    ]
+  },
+  "slide_16_layered_defense": {
+    "title": "Residual Attack Success by Defense Layer (Illustrative)",
+    "disclaimer": "Illustrative values - replace with project results",
+    "y_axis_title": "Attack Success (%)",
+    "x_axis_title": "Cumulative Defense Stage",
+    "categories": ["No Defense", "+ Preprocess", "+ Classify", "+ Isolate", "+ Verify"],
+    "series_name": "Attack Success (%)",
+    "values": [80.0, 55.0, 25.0, 12.0, 5.0]
+  }
+}
