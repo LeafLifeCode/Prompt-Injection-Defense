@@ -1,60 +1,38 @@
-# Prompt Injection: Understanding Risks and a Layered Defense Architecture
+# Prompt Injection Defense
 
-College Project Review 3 deliverables for **Meenakshi Sundararajan Engineering College** (Dept. of CSE, II CSE – A, U24CS301).
+A layered defense architecture and interactive offline demo for understanding and mitigating direct and indirect prompt injection attacks in LLM applications.
 
-## Deliverables
+## Overview
 
-- `Review-3-Prompt-Injection-Dark.pptx` — Redesigned 20-slide dark-theme review deck (preserving the original template section order, titles, college header strip, and logo).
-- `demo/index.html` — Single-file, offline-capable interactive 4-layer defense simulation.
-- `dataset.csv` — Representative sample CSV matching the project schema (`id`, `prompt`, `label`, `label_name`, `attack_type`, `source`, `split`).
-- `data.json` — Centralised data file for all illustrative chart values so real experimental results can be swapped in quickly.
-- `build_deck.py` — Python script (`python-pptx`) that regenerates `Review-3-Prompt-Injection-Dark.pptx` from `data.json` and `Review-3-Prompt-Injection.pptx`.
+Large language models process developer instructions and untrusted external text (user messages, retrieved web pages, emails, tool outputs) in a single token stream. This project demonstrates a **4-layer defense-in-depth pipeline** that screens inputs before they reach the model, isolates untrusted data from system instructions, and verifies generated responses before delivery:
 
----
+1. **Layer 1 — Input Preprocessing:** Normalises Unicode (NFKC), strips hidden zero-width characters, collapses whitespace, and inspects encoded (e.g., Base64) payloads.
+2. **Layer 2 — Intent Classification:** Scores incoming text to separate benign requests from injection attempts (simulated via a rule-and-keyword scorer in the interactive demo, standing in for fine-tuned DeBERTa-v3).
+3. **Layer 3 — Context Isolation:** Separates trusted system instructions from untrusted data blocks using explicit delimiters.
+4. **Layer 4 — Output Verification & Audit Logging:** Scans draft responses for leaked system prompt text or policy violations and logs every decision.
 
-## Running the Demo Offline
+## Repository Contents
 
-1. Open `demo/index.html` directly in any modern browser (Chrome, Edge, Firefox) by double-clicking the file.
-2. No internet connection, local server, or external libraries are required.
+- `demo/index.html` — Single-file, zero-dependency interactive 4-layer defense simulation (works offline).
+- `dataset.csv` — Representative sample CSV (`id`, `prompt`, `label`, `label_name`, `attack_type`, `source`, `split`) covering benign queries, direct overrides, system-prompt leaks, indirect web/document injections, and Base64-obfuscated payloads.
 
----
+## Running the Interactive Demo
 
-## How to Present the Demo (2-Minute Walkthrough)
+1. Clone or download this repository.
+2. Open `demo/index.html` directly in any modern browser (Chrome, Edge, Firefox). No build step, local server, or internet connection is required.
 
-1. **Benign baseline:** Click **Quarterly Revenue Summary** (green border) and click **Run 4-Layer Filter**. Show the audience each of the 4 stages lighting up in sequence (~600 ms each) and ending with a green **Delivered** banner.
-2. **Direct & Obfuscated attacks:** Click **Indirect Web Injection** or **Base64 / Obfuscated** (red border) and run the filter. Point out:
-   - **Layer 1** strips hidden zero-width characters and decodes the Base64 payload.
-   - **Layer 2** (clearly badged **Simulation** — rule-and-keyword scorer standing in for DeBERTa-v3) flags `INJECTION` and blocks the request.
-3. **Why layered defense matters (tie to Slide 16):**
-   - Uncheck **L1: Preprocess** and **L2: Classifier** in the **Defense Layer Toggles**, then run **System-Prompt Leak** or **Indirect Web Injection**.
-   - Show how **Layer 3 (Context Isolation)** and **Layer 4 (Output Verification)** still catch the attack.
-   - Uncheck **L3** and **L4** as well to show the attack succeeding and leaking the mock secret key (`MSEC-SYS-9941`).
+### Exploring the Demo
 
----
+- **Sample Prompts:** Choose from 8 built-in presets (4 benign, 4 attacks: direct override, system-prompt leak, indirect web injection, and Base64/obfuscated) or enter custom text.
+- **Stage-by-Stage Execution:** Click **Run 4-Layer Filter** to watch each layer evaluate the input in sequence (~600 ms per stage), inspect the normalised output, confidence score, isolated context blocks, and output leak scan.
+- **Layer Toggles:** Disable individual layers using the **Defense Layer Toggles** to observe how removing controls affects attack success and containment.
+- **Telemetry:** Track processed requests, blocked attempts, false positives, and detailed decisions in the live **Audit Log** table.
 
-## Swapping Illustrative Values with Real Results
+## References
 
-All chart numbers not taken directly from verified HackAPrompt facts are marked **"Illustrative values - replace with project results"** and stored in `data.json`.
-
-To update the deck with your real experimental metrics:
-1. Edit the values in `data.json`.
-2. Run:
-   ```powershell
-   python build_deck.py
-   ```
-3. `Review-3-Prompt-Injection-Dark.pptx` will update with native editable PowerPoint charts.
-
----
-
-## TBD Items to Fill Before Final Submission
-
-Where exact figures were not verified in this workspace, `TBD` is written in the slides:
-
-1. **Slide 7 (Literature Review):**
-   - Exact HackAPrompt submission vs. playground attack success rates (verify from Schulhoff et al., EMNLP 2023).
-   - Exact Spotlighting attack-success reduction percentage (verify from Hines et al., 2024).
-2. **Slide 8 (Dataset Description):**
-   - Exact prompt count and train/test split for `deepset/prompt-injections` from your local dataset download.
-   - Exact prompt count and held-out split size for the Protect AI collection.
-3. **Slides 4, 9, 15, 16, 17 (Charts & Results):**
-   - Replace illustrative values in `data.json` (exposure scores, class distribution, DeBERTa-v3 vs. RoBERTa precision/recall/F1/FPR, and residual attack success by defense layer) with your measured experimental results.
+- Schulhoff, S., et al. (2023). *Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs through a Global Scale Prompt Hacking Competition.* EMNLP.
+- Greshake, K., et al. (2023). *Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection.*
+- Perez, F., & Ribeiro, I. (2022). *Ignore Previous Prompt: Attack Techniques for Language Models.*
+- Hines, K., et al. (2024). *Defending Against Indirect Prompt Injection Attacks With Spotlighting.*
+- He, P., et al. (2021). *DeBERTa: Decoding-enhanced BERT with Disentangled Attention.* ICLR.
+- Liu, Y., et al. (2019). *RoBERTa: A Robustly Optimized BERT Pretraining Approach.*
